@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>פאנל ניהול</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#12162B; --surface:#1B2040; --raised:#242A52; --line:#2F3668;
+  --text:#EEF0FF; --muted:#9AA1D0; --accent:#7C8CFF; --accent-ink:#0E1230;
+  --kick:#F2B24A; --ban:#F0556A; --ok:#4ADE9A;
+  --r-lg:18px; --r-md:12px; --r-sm:8px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--text);font-family:Heebo,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:15px;line-height:1.5}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+
+/* ---------- login ---------- */
+#login{min-height:100%;display:grid;grid-template-columns:1fr 1fr}
+.brand{padding:48px;display:flex;flex-direction:column;justify-content:flex-end;background:
+  linear-gradient(160deg,var(--raised),var(--bg) 70%);border-inline-end:1px solid var(--line)}
+.brand h1{font-size:clamp(48px,7vw,96px);line-height:.95;margin:0 0 16px;font-weight:800;letter-spacing:-.03em}
+.brand p{margin:0;color:var(--muted);max-width:32ch;font-size:17px}
+.login-box{display:flex;align-items:center;justify-content:center;padding:32px}
+.login-box form{width:100%;max-width:360px;display:grid;gap:14px}
+.login-box h2{margin:0 0 6px;font-size:24px}
+label{display:grid;gap:6px;color:var(--muted);font-size:13px}
+input[type=text],input[type=password],input[type=search],select,textarea{
+  width:100%;padding:11px 14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);color:var(--text)}
+input::placeholder{color:#6A71A8}
+.err{color:var(--ban);min-height:22px;font-size:14px}
+
+.btn{border:0;border-radius:var(--r-md);padding:10px 16px;font-weight:700;cursor:pointer;background:var(--accent);color:var(--accent-ink);transition:filter .15s}
+.btn:hover{filter:brightness(1.1)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text);font-weight:500}
+.btn.kick{background:var(--kick);color:#2A1B00}
+.btn.ban{background:var(--ban);color:#2B0610}
+.btn.sm{padding:6px 12px;font-size:13px;border-radius:var(--r-sm)}
+
+/* ---------- app ---------- */
+#app{min-height:100%}
+header{display:flex;align-items:center;gap:14px;padding:16px 28px;border-bottom:1px solid var(--line);background:var(--surface);position:sticky;top:0;z-index:5}
+.gicon{width:42px;height:42px;border-radius:14px;background:var(--raised);object-fit:cover;display:grid;place-items:center;font-weight:800}
+header .gname{font-weight:800;font-size:18px;line-height:1.2}
+header .gsub{color:var(--muted);font-size:13px}
+header .spacer{flex:1}
+main{max-width:1000px;margin:0 auto;padding:28px}
+.tabs{display:flex;gap:6px;margin-bottom:20px;border-bottom:1px solid var(--line)}
+.tab{background:none;border:0;padding:10px 18px;color:var(--muted);cursor:pointer;font-weight:500;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab[aria-selected=true]{color:var(--text);border-color:var(--accent);font-weight:700}
+.toolbar{display:flex;gap:10px;margin-bottom:16px}
+.toolbar input{max-width:360px}
+
+.list{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+.row{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row:hover{background:#1F2548}
+.av{width:44px;height:44px;border-radius:50%;background:var(--raised);object-fit:cover}
+.who .n{font-weight:700;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.who .m{color:var(--muted);font-size:13px;direction:ltr;text-align:right;unicode-bidi:plaintext}
+.tag{font-size:11px;padding:1px 8px;border-radius:99px;background:var(--raised);color:var(--muted);font-weight:500}
+.tag.bot{background:var(--accent);color:var(--accent-ink);font-weight:700}
+.acts{display:flex;gap:8px}
+.empty{padding:48px 20px;text-align:center;color:var(--muted)}
+
+/* ---------- dialog ---------- */
+dialog{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);color:var(--text);padding:0;width:min(440px,92vw)}
+dialog::backdrop{background:rgba(6,8,22,.7)}
+dialog form{padding:24px;display:grid;gap:14px}
+dialog h3{margin:0;font-size:20px}
+dialog .sub{color:var(--muted);margin:-6px 0 0}
+.dlg-actions{display:flex;gap:8px;justify-content:flex-start}
+
+#toast{position:fixed;bottom:24px;inset-inline:0;margin:auto;width:max-content;max-width:90vw;background:var(--raised);border:1px solid var(--line);padding:11px 20px;border-radius:99px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;z-index:20}
+#toast.show{opacity:1;transform:none}
+#toast.bad{border-color:var(--ban)}
+#toast.good{border-color:var(--ok)}
+
+
+/* ---------- extra ---------- */
+.tabs{overflow-x:auto;scrollbar-width:thin}
+.tab{white-space:nowrap}
+textarea{resize:vertical;min-height:110px;font:inherit}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;display:grid;gap:14px;margin-bottom:20px}
+.panel h3{margin:0;font-size:18px}
+.panel .hint{margin:-6px 0 0;color:var(--muted);font-size:13px}
+.check{display:flex;gap:8px;align-items:center;color:var(--text);font-size:14px}
+.check input{width:auto;accent-color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips .check{background:var(--raised);padding:6px 12px;border-radius:99px;font-size:13px}
+.two{display:grid;grid-template-columns:1fr 120px;gap:12px}
+.inline{display:flex;gap:10px;align-items:end;flex-wrap:wrap}
+input[type=color]{width:56px;height:42px;padding:3px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);cursor:pointer}
+.swatch{width:44px;height:44px;border-radius:50%;border:2px solid var(--line)}
+.notes-area{min-height:60vh;line-height:1.7}
+.save-state{color:var(--muted);font-size:13px;min-height:20px}
+.progress{height:8px;background:var(--raised);border-radius:99px;overflow:hidden}
+.progress>div{height:100%;background:var(--accent);width:0;transition:width .3s}
+.badge{background:var(--kick);color:#2A1B00;font-size:11px;font-weight:700;border-radius:99px;padding:1px 8px}
+.warn-text{font-size:14px;margin-top:2px}
+.acts{flex-wrap:wrap}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.initial{width:44px;height:44px;border-radius:50%;background:var(--raised);display:grid;place-items:center;font-weight:800;text-transform:uppercase}
+
+.code-text{font-family:ui-monospace,Consolas,monospace;direction:ltr;text-align:right;font-weight:700;letter-spacing:.04em;font-size:15px}
+.tag.ok{background:var(--ok);color:#06281A;font-weight:700}
+.tag.used{background:var(--raised);color:var(--muted)}
+.tag.warn{background:var(--kick);color:#2A1B00;font-weight:700}
+.row.plain{grid-template-columns:1fr auto}
+.codes-out{min-height:90px;direction:ltr;font-family:ui-monospace,Consolas,monospace}
+@media (max-width:760px){
+  .row.plain{grid-template-columns:1fr}
+  #login{grid-template-columns:1fr}
+  .brand{padding:32px 24px;min-height:200px}
+  main{padding:16px}
+  header{padding:12px 16px}
+  .row{grid-template-columns:40px 1fr;gap:10px}
+  .row .acts{grid-column:1 / -1}
+  .row .acts .btn{flex:1}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<section id="login" hidden>
+  <div class="brand">
+    <h1>פאנל<br>ניהול</h1>
+    <p>הרחקה וחסימה של חברי השרת, במקום אחד.</p>
+  </div>
+  <div class="login-box">
+    <form id="loginForm" autocomplete="on">
+      <h2>כניסה</h2>
+      <label>שם משתמש<input type="text" id="u" name="username" autocomplete="username" required></label>
+      <label>סיסמה<input type="password" id="p" name="password" autocomplete="current-password" required></label>
+      <div class="err" id="loginErr" role="alert"></div>
+      <button class="btn" type="submit">כניסה לפאנל</button>
+    </form>
+  </div>
+</section>
+
+<section id="app" hidden>
+  <header>
+    <div id="gicon" class="gicon"></div>
+    <div>
+      <div class="gname" id="gname">…</div>
+      <div class="gsub" id="gsub"></div>
+    </div>
+    <div class="spacer"></div>
+    <span class="tag" id="who"></span>
+    <button class="btn ghost sm" id="changePw" hidden>החלפת סיסמה</button>
+    <button class="btn ghost sm" id="logout">יציאה</button>
+  </header>
+  <main>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-tab="members" aria-selected="true">חברי השרת</button>
+      <button class="tab" role="tab" data-tab="bans" aria-selected="false">חסומים</button>
+      <button class="tab" role="tab" data-tab="warnings" aria-selected="false">אזהרות</button>
+      <button class="tab" role="tab" data-tab="messages" aria-selected="false">הודעות</button>
+      <button class="tab" role="tab" data-tab="roles" aria-selected="false">רולים</button>
+      <button class="tab" role="tab" data-tab="shop" aria-selected="false">חנות</button>
+      <button class="tab" role="tab" data-tab="points" aria-selected="false">נקודות</button>
+      <button class="tab" role="tab" data-tab="codes" aria-selected="false">קודים</button>
+      <button class="tab" role="tab" data-tab="notes" aria-selected="false">פנקס</button>
+      <button class="tab" role="tab" data-tab="users" aria-selected="false">משתמשי הפאנל</button>
+    </div>
+
+    <div id="pane-members" class="pane">
+      <div class="toolbar"><input type="search" id="q" placeholder="חיפוש לפי שם משתמש…" aria-label="חיפוש חברים"></div>
+      <div class="list" id="membersList"></div>
+    </div>
+
+    <div id="pane-bans" class="pane" hidden><div class="list" id="bansList"></div></div>
+
+    <div id="pane-warnings" class="pane" hidden><div class="list" id="warnList"></div></div>
+
+    <div id="pane-messages" class="pane" hidden>
+      <div class="panel" id="panelChannel">
+        <h3>שליחת הודעה לחדר</h3>
+        <label>חדר<select id="chSel"></select></label>
+        <label>הודעה<textarea id="chText" maxlength="2000" placeholder="כתוב כאן…"></textarea></label>
+        <label class="check"><input type="checkbox" id="chEveryone"> אפשר תיוג @everyone / @here</label>
+        <div><button class="btn" id="chSend">שלח לחדר</button></div>
+      </div>
+
+      <div class="panel" id="panelDm">
+        <h3>הודעה פרטית</h3>
+        <p class="hint">שליחה המונית יוצאת בהפרשים של שנייה וחצי בין הודעה להודעה, כדי שדיסקורד לא יחסום את הבוט. בוטים ומי שחסם הודעות פרטיות מדולגים.</p>
+        <label>למי לשלוח
+          <select id="dmTarget">
+            <option value="all">כל חברי השרת</option>
+            <option value="role">חברי רול מסוים</option>
+            <option value="user">משתמש אחד (לפי מזהה)</option>
+          </select>
+        </label>
+        <label id="dmRoleWrap" hidden>רול<select id="dmRole"></select></label>
+        <label id="dmUserWrap" hidden>מזהה משתמש<input type="text" id="dmUser" inputmode="numeric" placeholder="123456789012345678"></label>
+        <label>הודעה<textarea id="dmText" maxlength="2000" placeholder="כתוב כאן…"></textarea></label>
+        <div><button class="btn" id="dmSend">שלח</button></div>
+        <div id="dmProgressWrap" hidden>
+          <div class="progress"><div id="dmBar"></div></div>
+          <div class="save-state" id="dmStatus"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="pane-roles" class="pane" hidden>
+      <div class="panel">
+        <h3>יצירת רול חדש</h3>
+        <div class="inline">
+          <label style="flex:1;min-width:200px">שם הרול<input type="text" id="rName" maxlength="100" placeholder="למשל: מודרטור"></label>
+          <label>צבע<input type="color" id="rColor" value="#7c8cff"></label>
+        </div>
+        <div class="chips">
+          <label class="check"><input type="checkbox" id="rHoist"> הצג בנפרד ברשימת החברים</label>
+          <label class="check"><input type="checkbox" id="rMention"> אפשר לתייג את הרול</label>
+        </div>
+        <div>
+          <div class="hint" style="margin-bottom:8px;color:var(--muted);font-size:13px">הרשאות (אופציונלי)</div>
+          <div class="chips" id="rPerms"></div>
+        </div>
+        <div><button class="btn" id="rCreate">צור רול</button></div>
+      </div>
+      <div class="list" id="rolesList"></div>
+    </div>
+
+    <div id="pane-users" class="pane" hidden>
+      <div class="panel">
+        <h3>יצירת משתמש לפאנל</h3>
+        <p class="hint">רק אתה (המנהל הראשי) רואה את הלשונית הזו. כל משתמש נכנס עם השם והסיסמה שלו ויכול לעשות רק מה שסימנת לו. פעולות כמו הרחקה או אזהרה דורשות גם הרשאת צפייה כדי לבחור חבר מהרשימה.</p>
+        <div class="inline">
+          <label style="flex:1;min-width:180px">שם משתמש (באנגלית)<input type="text" id="nuName" autocomplete="off" maxlength="32"></label>
+          <label style="flex:1;min-width:180px">סיסמה (לפחות 6 תווים)<input type="text" id="nuPass" autocomplete="off"></label>
+          <label style="flex:1;min-width:220px">מזהה דיסקורד (חובה)<input type="text" id="nuDiscord" inputmode="numeric" autocomplete="off" placeholder="123456789012345678"></label>
+        </div>
+        <p class="hint">המזהה משמש לאיפוס סיסמה: מי ששכח אותה כותב <b dir="ltr">/resetpassword</b> בשרת, והבוט שולח לו סיסמה חדשה בהודעה שרק הוא רואה. להשגת המזהה: בהגדרות דיסקורד מפעילים מצב מפתח, ואז קליק ימני על המשתמש ← העתק מזהה משתמש.</p>
+        <div class="chips" id="nuPerms"></div>
+        <div><button class="btn" id="nuCreate">צור משתמש</button></div>
+      </div>
+      <div class="list" id="usersList"></div>
+    </div>
+
+    <div id="pane-shop" class="pane" hidden></div>
+    <div id="pane-points" class="pane" hidden></div>
+    <div id="pane-codes" class="pane" hidden></div>
+
+    <div id="pane-notes" class="pane" hidden>
+      <div class="panel">
+        <textarea id="notes" class="notes-area" placeholder="כתוב כאן כל מה שבא לך. הכל נשמר אוטומטית."></textarea>
+        <div class="save-state" id="notesState"></div>
+      </div>
+    </div>
+  </main>
+</section>
+
+<dialog id="dlg"><form id="dlgForm"></form></dialog>
+
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+<script src="economy.js"></script>
+</body>
+</html>

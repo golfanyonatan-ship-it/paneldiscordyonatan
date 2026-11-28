@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>פאנל ניהול השרת</title>
+<meta name="description" content="פאנל ניהול לשרת הדיסקורד: חנות נקודות, פרס יומי וקודי מימוש.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#12162B;--surface:#1B2040;--raised:#242A52;--line:#2F3668;--text:#EEF0FF;--muted:#9AA1D0;--accent:#7C8CFF;--accent-ink:#0E1230;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--text);font-family:Heebo,system-ui,Arial,sans-serif;font-size:16px;line-height:1.6}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--line)}
+nav b{font-size:18px;font-weight:800}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);padding:11px 22px;border-radius:12px;font-weight:700;text-decoration:none;transition:filter .15s}
+.btn:hover{filter:brightness(1.1)}
+.btn:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line);font-weight:500}
+.hero{padding:88px 0 64px}
+.hero h1{font-size:clamp(40px,7vw,80px);line-height:1;margin:0 0 18px;font-weight:800;letter-spacing:-.03em}
+.hero p{margin:0 0 30px;color:var(--muted);font-size:19px;max-width:44ch}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;padding-bottom:72px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px}
+.card h2{margin:0 0 8px;font-size:20px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><b>פאנל ניהול</b><a class="btn ghost" href="/panel.html">כניסה לצוות</a></nav>
+  <section class="hero">
+    <h1>הכל לניהול השרת,<br>במקום אחד.</h1>
+    <p>חנות נקודות, פרס יומי, קודי מימוש וכלי ניהול לצוות. הכניסה עם שם משתמש וסיסמה שקיבלת מהמנהל.</p>
+    <div class="cta"><a class="btn" href="/panel.html">כניסה לפאנל</a></div>
+  </section>
+  <section class="grid">
+    <div class="card"><h2>🛒 חנות</h2><p>החברים קונים פריטים ורולים בנקודות, ישירות מהשרת בדיסקורד.</p></div>
+    <div class="card"><h2>🎁 פרס יומי</h2><p>כל חבר אוסף נקודות פעם ב-24 שעות בלחיצה אחת.</p></div>
+    <div class="card"><h2>🎟️ קודים</h2><p>קודים חד-פעמיים שהצוות מייצר, ומימוש בחדר ייעודי.</p></div>
+  </section>
+  <footer>הגישה לפאנל מיועדת לצוות השרת בלבד.</footer>
+</div>
+</body>
+</html>
